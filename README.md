@@ -1,28 +1,43 @@
-# NexusDesk
+# NexusDesk · IT service desk
 
-[Launch the live demo](https://nexusdesk.cristiananthonyramos.com/) · [Cristian Ramos | Portfolio](https://cristiananthonyramos.com/)
+[**Launch the live demo**](https://nexusdesk.cristiananthonyramos.com/) · [Download the 60-second walkthrough](./NexusDesk-Walkthrough.mp4?raw=true) · [Portfolio](https://cristiananthonyramos.com/) · [Acceptance checks](#public-acceptance)
 
-I built NexusDesk to answer two questions I had after submitting IT requests at work. Who owns my ticket? Does the support team need anything from me?
+When I submitted IT requests at work, I wanted to know who owned my ticket and whether I needed to respond. I built NexusDesk to show that handoff from both sides. Employees can see the next step. Administrators can see which requests need attention and how closing a ticket changes service reports.
 
-Employees can follow a request from submission to resolution. Administrators can assign work, check service deadlines and see how their decisions affect the backlog.
+[![Administrator dashboard with 18 active tickets, four unassigned requests and seven-day SLA compliance of 90.3%](./NexusDesk-Dashboard.png)](https://nexusdesk.cristiananthonyramos.com/)
 
-## Try both sides of one ticket
+## Follow one VPN request
 
-1. Choose **Olivia Carter** under Employees. Use instant sign-in or try guided verification with the simulated inbox.
-2. Open **Submit ticket**, enter a fictional issue and note the ticket number.
-3. Switch to **Maya Patel** in the same workspace. Find the number in **Ticket management**, assign the ticket and resolve it.
-4. Review the service-level agreement (SLA) results in **Reports**. Switch back to Olivia and check **Notifications**.
-5. Reset the workspace to restore the sample data, or end the demo.
+Start a fresh workspace and use instant sign-in. You can also try guided verification through a simulated inbox. All 30 accounts and 1,000 scenario tickets are fictional.
 
-Each visitor gets an isolated workspace with 30 fictional profiles and 1,000 sample tickets. Use fictional information only. You don’t need a personal account or access to a real inbox.
+1. **Maya Patel · Administrator** — Open **ND-000842** in Ticket management. Select **Request information**, then **Send request**.
+2. **Olivia Carter · Employee** — Use **Switch account** in the same workspace. Open the VPN ticket and send the sample reply.
+3. **Maya Patel · Administrator** — Switch back, review the response and choose **Resolve and close**. Confirm the resolution.
+4. Open **Reports** for the last seven days. Compare the results below, then use **Demo workspace → Reset workspace** to start over.
 
-## How the hosted demo works
+## What changed in the report?
 
-Caddy handles public HTTPS on AWS Lightsail. The application runs in Docker with Python, Flask, Gunicorn and PostgreSQL. The web service listens locally and the database stays inside the container network. A daily job checks the private certificates.
+| Measure | Before | After | After reset |
+| --- | ---: | ---: | ---: |
+| Active tickets | 18 | 17 | 18 |
+| Closed within target / closed in seven days | 28/31 | 29/32 | 28/31 |
+| SLA compliance | 90.3% | 90.6% | 90.3% |
+| Missed targets | 3 | 3 | 3 |
 
-The hosted demo runs a newer build than the source on this branch. The setup instructions and linked implementation documents below describe the earlier public code. The live demo is the best place to try the current workflows.
+The backlog counts requests still open. The service-level agreement (SLA) report counts requests closed during the selected period. One on-time resolution reduces the backlog and adds one to both parts of the SLA calculation. The three earlier misses remain in the report.
 
-## Public acceptance · December 30, 2026
+These figures come from a simulated workflow. They describe the demo and do not measure results at an employer.
+
+## Hosted architecture
+
+- **Browser** — HTML, CSS and JavaScript render the employee and administrator views. Switching accounts keeps the visitor’s workspace. Other visitors have separate state.
+- **Application** — Caddy serves HTTPS on AWS Lightsail. Docker runs the Flask application with Gunicorn behind the public endpoint.
+- **Data** — PostgreSQL stores temporary workspace changes. The scenario provides the 1,000-ticket baseline. Reset restores the scenario.
+- **Reporting** — CSV exports separate the current backlog from requests created or closed within a period.
+
+> **Source scope** — The live demo uses a newer build. The code, setup instructions, CI workflow and architecture documents on this branch describe the earlier implementation.
+
+## Public acceptance
 
 - Followed a ticket through submission, assignment, resolution and employee notification. Checked the resulting change in SLA totals and restored the baseline.
 - Visited seven employee pages and twelve administrator pages on desktop and at simulated widths of 320, 390 and 768 pixels. All 57 narrow-screen checks fit the viewport without page-wide horizontal scrolling.
